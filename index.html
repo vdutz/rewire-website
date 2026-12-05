@@ -3,32 +3,278 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rewire</title>
-  <meta name="description" content="Rewire, a board game in development.">
+  <title>Rewire · A co-op habit building game</title>
+  <meta name="description" content="Rewire is a cooperative board game about building good habits and beating distractions, together.">
+  <meta name="theme-color" content="#1b1036">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playrewire.com/">
+  <meta property="og:title" content="Rewire · A co-op habit building game">
+  <meta property="og:description" content="A cooperative board game about building good habits and beating distractions, together.">
+  <meta property="og:image" content="https://playrewire.com/assets/rewire-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
-    :root { color-scheme: light dark; }
+    :root {
+      --bg: #140b2b;
+      --bg-2: #1e1140;
+      --surface: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f4efff;
+      --muted: #b9acd9;
+      --accent: #ffd45c;
+      --accent-ink: #2a1600;
+      --pink: #ff8fb1;
+      --cyan: #7fe3ff;
+      --radius: 20px;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(168, 85, 247, 0.35), transparent 60%),
+        radial-gradient(900px 500px at -10% 30%, rgba(127, 227, 255, 0.12), transparent 60%),
+        linear-gradient(180deg, var(--bg-2), var(--bg) 60%);
+      background-color: var(--bg);
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #f7f7f5;
-      color: #1a1a1a;
-      text-align: center;
-      padding: 0 16px;
+      -webkit-font-smoothing: antialiased;
     }
-    @media (prefers-color-scheme: dark) {
-      body { background: #141414; color: #ededed; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0;
     }
-    h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin: 0 0 0.25em; letter-spacing: -0.02em; }
-    p { margin: 0; opacity: 0.7; font-size: 1.125rem; }
+    .brand {
+      font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.6rem;
+      letter-spacing: 0.01em; text-decoration: none;
+      background: linear-gradient(180deg, #fff6d6, var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.95rem;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center;
+      padding: 48px 0 96px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255, 212, 92, 0.12); border: 1px solid rgba(255, 212, 92, 0.3);
+      color: var(--accent); font-weight: 600; font-size: 0.8rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 10px var(--accent);
+    }
+    h1, h2, h3 { font-family: "Fredoka", sans-serif; line-height: 1.1; margin: 0; }
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 700;
+      margin: 22px 0 20px; letter-spacing: -0.01em;
+    }
+    h1 .hl {
+      background: linear-gradient(90deg, var(--pink), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lede { font-size: 1.15rem; color: var(--muted); max-width: 34em; margin: 0 0 32px; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 26px; border-radius: 999px; font-weight: 600; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--accent-ink);
+      box-shadow: 0 8px 30px rgba(255, 212, 92, 0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(255, 212, 92, 0.4); }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+
+    .cover {
+      position: relative; justify-self: center; width: 100%; max-width: 500px;
+    }
+    .cover::before {
+      content: ""; position: absolute; inset: 8%;
+      background: radial-gradient(circle, rgba(255, 143, 177, 0.55), rgba(168, 85, 247, 0.4) 50%, transparent 70%);
+      filter: blur(50px); z-index: 0;
+    }
+    .cover img {
+      position: relative; z-index: 1; width: 100%; height: auto;
+      border-radius: 24px; transform: rotate(2deg);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      transition: transform 0.4s ease;
+    }
+    .cover:hover img { transform: rotate(0deg) scale(1.01); }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 52px; }
+    .kicker {
+      color: var(--pink); font-weight: 600; font-size: 0.8rem;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px;
+    }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; margin-bottom: 16px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 1.08rem; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 30px 28px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.2); }
+    .icon {
+      width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+      margin-bottom: 20px;
+    }
+    .icon svg { width: 24px; height: 24px; }
+    .icon.y { background: rgba(255, 212, 92, 0.14); color: var(--accent); }
+    .icon.p { background: rgba(255, 143, 177, 0.14); color: var(--pink); }
+    .icon.c { background: rgba(127, 227, 255, 0.14); color: var(--cyan); }
+    .card h3 { font-size: 1.35rem; font-weight: 600; margin-bottom: 10px; }
+    .card p { color: var(--muted); margin: 0; font-size: 0.98rem; }
+
+    .status {
+      text-align: center; border-radius: 28px; padding: 64px 32px;
+      background:
+        radial-gradient(600px 240px at 50% 0%, rgba(255, 212, 92, 0.16), transparent 70%),
+        var(--surface);
+      border: 1px solid var(--border);
+    }
+    .status p { color: var(--muted); max-width: 520px; margin: 0 auto; font-size: 1.08rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0 40px; margin-top: 40px;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; padding: 24px 0 64px; text-align: center; }
+      .hero .lede { margin-left: auto; margin-right: auto; }
+      .ctas { justify-content: center; }
+      .cover { max-width: 420px; }
+      .cards { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+      section { padding: 64px 0; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 16px; }
+      .nav-links { gap: 18px; }
+      .nav-links a:not(:last-child) { display: none; }
+      .status { padding: 48px 20px; }
+      footer .wrap { justify-content: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Hello, world!</h1>
-    <p>Rewire, a board game, is coming soon.</p>
-  </main>
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a href="/" class="brand">Rewire</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#status">Updates</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <span class="eyebrow">A co-op board game</span>
+        <h1>Build better habits. <span class="hl">Together.</span></h1>
+        <p class="lede">
+          Rewire is a cooperative board game where you and your friends train your brains,
+          build good habits and fight off the distractions that pull you off track.
+        </p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#about">Learn more</a>
+          <a class="btn btn-ghost" href="#status">Follow development</a>
+        </div>
+      </div>
+      <div class="cover">
+        <img src="assets/rewire-cover.webp" width="1254" height="1254"
+             alt="Rewire box art: a determined cartoon brain surrounded by smaller brains reading, running, journaling and lifting weights, facing shadowy distractions like a phone and a TV.">
+      </div>
+    </header>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The game</div>
+        <h2>Your brain, rewired</h2>
+        <p>Every good habit starts small. Rewire turns the challenge of building them into a game you win as a team.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon y" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          </div>
+          <h3>Build habits</h3>
+          <p>Reading, exercise, journaling and more. Strengthen good routines and watch them power you up.</p>
+        </article>
+        <article class="card">
+          <div class="icon p" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Beat distractions</h3>
+          <p>Doomscrolling, endless videos and other temptations are lurking. Hold the line before they take over.</p>
+        </article>
+        <article class="card">
+          <div class="icon c" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M15.5 14.2c3 .2 6 2 6 5.3"/></svg>
+          </div>
+          <h3>Play as a team</h3>
+          <p>Rewire is fully cooperative. Everyone wins or loses together, so you support each other every turn.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="status">
+    <div class="wrap">
+      <div class="status">
+        <div class="kicker">In development</div>
+        <h2>Coming soon</h2>
+        <p>Rewire is currently being designed. Check back here for news, previews and updates as the game takes shape.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Rewire</span>
+      <span>playrewire.com</span>
+    </div>
+  </footer>
 </body>
 </html>
